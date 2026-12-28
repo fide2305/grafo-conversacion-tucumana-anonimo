@@ -267,13 +267,13 @@ clasificadas = {
 
 # Color de cada espacio, en formato hexadecimal. Lo usan tanto el gráfico como la web.
 colores = {
-    "Oficialismo": "#1f4fd1",   # azul
-    "Oposición C": "#6b8e23",   # verde oliva
-    "Oposición A": "#7b2cbf",   # violeta
-    "Oposición B": "#f2c200",   # amarillo
+    "Oficialismo": "#00b85c",   # verde (el verde de Hegemón, un poco más oscuro para que se lea sobre fondo claro)
+    "Oposición C": "#f28c28",   # naranja
+    "Oposición A": "#f06aa8",   # rosa
+    "Oposición B": "#1aa7c9",   # cian
     # Mismo color que su espacio, pero sin contorno dorado
-    "Oficialismo (apoyo)": "#1f4fd1",   # azul (como Oficialismo)
-    "Oposición A (apoyo)": "#7b2cbf",   # violeta (como Oposición A)
+    "Oficialismo (apoyo)": "#00b85c",   # verde (como Oficialismo)
+    "Oposición A (apoyo)": "#f06aa8",   # rosa (como Oposición A)
     "Medios":              "#d00000",   # rojo fuerte
     "Otros":       "#c8c8c8",   # gris (el resto de la conversación)
 }
