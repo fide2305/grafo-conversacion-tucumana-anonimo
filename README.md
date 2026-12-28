@@ -1,4 +1,4 @@
-# Grafo de la conversación política tucumana
+# Grafo de la conversación política provincial
 
 Mapa de quién habla con quién en la conversación política de Tucumán en X: cada cuenta es un punto y cada mención entre dos cuentas es una línea que las une. Mirado en conjunto, muestra cómo está armada la conversación: qué cuentas concentran la atención, cuáles forman grupos que se mencionan entre sí y cuáles conectan espacios que de otro modo no se cruzarían.
 
@@ -38,7 +38,7 @@ Los scripts se pueden correr enteros o por celdas (`# %%`, en Spyder o VS Code).
 
 ## De dónde salen los datos
 
-El grafo se arma con 36.133 publicaciones en X sobre política tucumana, publicadas entre el 1 de noviembre y el 19 de diciembre de 2026 y exportadas de Brandwatch. Son todas las publicaciones de X del período que mencionan a otro actor de la conversación.
+El grafo se arma con 36.133 publicaciones en X sobre política provincial, publicadas entre el 1 de noviembre y el 19 de diciembre de 2026 y exportadas de Brandwatch. Son todas las publicaciones de X del período que mencionan a otro actor de la conversación.
 
 De esas publicaciones se toman las menciones entre cuentas: retuits, respuestas y menciones directas. El resultado son 4.647 cuentas y 13.080 vínculos entre ellas. Cada vínculo indica que una cuenta mencionó a otra al menos una vez en el período.
 
@@ -132,7 +132,7 @@ Para ubicar a cada dirigente se usa la **cercanía**, que mide qué tan fácil l
 
 **En las afueras** quedan los dirigentes con muy poca presencia en X durante el período: `oficialismo_actor_15` a `oficialismo_actor_19`, `oposicion_a_actor_12`, `oposicion_b_actor_09` y `oposicion_c_actor_04`, todos con una o dos menciones. Estar en la periferia no significa que no tengan peso político, sino que en X casi no se habla de ellos ni hablan ellos.
 
-### Un cúmulo grande es la conversación tucumana que no es política
+### Un cúmulo grande es la conversación provincial que no es política
 
 En el mapa aparece un cúmulo grande, de 653 cuentas, armado alrededor de la cuenta de un club de fútbol (`cuenta_0006`) y de tuiteros muy activos como `cuenta_0005` y `cuenta_0007`. Son cuentas de fútbol, memes y temas generales. Aunque la búsqueda apunta a conversación política, este sector se cuela porque esas cuentas en algún momento nombran a alguien de la lista, y así muestra una parte de la conversación general de la provincia.
 
