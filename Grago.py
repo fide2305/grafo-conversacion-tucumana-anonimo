@@ -270,7 +270,7 @@ colores = {
     "Oficialismo": "#00ff66",   # verde Hegemón
     "Oposición C": "#ff9f1a",   # naranja
     "Oposición A": "#ff4fb4",   # rosa
-    "Oposición B": "#b03050",   # granate
+    "Oposición B": "#b79cff",   # lavanda
     # Mismo color que su espacio, pero sin contorno dorado
     "Oficialismo (apoyo)": "#00ff66",   # verde (como Oficialismo)
     "Oposición A (apoyo)": "#ff4fb4",   # rosa (como Oposición A)
