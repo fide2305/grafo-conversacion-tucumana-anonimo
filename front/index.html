@@ -146,10 +146,6 @@
   </div>
   <div class="scroll">
     <div class="sec">
-      <label for="size">// Tamaño de los nodos según</label>
-      <select id="size"></select>
-    </div>
-    <div class="sec">
       <div class="row"><span class="lbl">// Mínimo de menciones</span><b id="minv">1</b></div>
       <input id="min" type="range" min="1" max="30" value="1">
     </div>
@@ -224,10 +220,13 @@ Object.keys(METRICAS).forEach(k => {
 });
 
 // ---------- estado ----------
-let sizeKey = 'rec', vmax = 1, selected = null, hovered = null, focusSet = null, topSet = new Set();
+const sizeKey = 'rec';   // el tamaño de los nodos es siempre por menciones recibidas
+let vmax = 1, selected = null, hovered = null, focusSet = null, topSet = new Set();
 let minTotal = 1, onlyCargo = false;
-const hidden = new Set();
-const isVisible = n => !hidden.has(n.sector) && n.rec + n.hec >= minTotal && (!onlyCargo || n.cargo);
+const hidden = new Set();   // grupos apagados en el filtro de categorías
+// dirigentes y cuentas de apoyo de un mismo espacio se filtran juntos (los dirigentes solos: "Solo políticos / con cargo")
+const GRUPO = { "Oficialismo (apoyo)": "Oficialismo", "Oposición A (apoyo)": "Oposición A" }, grupo = s => GRUPO[s] || s;
+const isVisible = n => !hidden.has(grupo(n.sector)) && n.rec + n.hec >= minTotal && (!onlyCargo || n.cargo);
 const radius = n => 2 + 11 * Math.sqrt(n[sizeKey] / vmax);
 
 // ---------- grafo ----------
@@ -315,9 +314,10 @@ function applyFilters() {
   if (selected && !ids.has(selected)) select(null);
 }
 function renderChips() {
-  const cnt = {}; nodes.forEach(n => cnt[n.sector] = (cnt[n.sector] || 0) + 1);
-  $('chips').innerHTML = Object.keys(COL).map(s =>
-    `<label class="cat ${hidden.has(s) ? 'off' : ''}" data-s="${esc(s)}"><input type="checkbox" ${hidden.has(s) ? '' : 'checked'}><i class="dot" style="background:${COL[s]}"></i><span class="nm2">${esc(s)}</span><small>${fmt(cnt[s] || 0)}</small></label>`).join('');
+  const cnt = {}, col = {}; nodes.forEach(n => cnt[grupo(n.sector)] = (cnt[grupo(n.sector)] || 0) + 1);
+  Object.keys(COL).forEach(s => col[grupo(s)] ??= COL[s]);
+  $('chips').innerHTML = Object.keys(col).map(s =>
+    `<label class="cat ${hidden.has(s) ? 'off' : ''}" data-s="${esc(s)}"><input type="checkbox" ${hidden.has(s) ? '' : 'checked'}><i class="dot" style="background:${col[s]}"></i><span class="nm2">${esc(s)}</span><small>${fmt(cnt[s] || 0)}</small></label>`).join('');
 }
 function renderRank() {
   $('ranklbl').textContent = '// ' + (sizeKey === 'rec' ? 'Más mencionadas' : 'Más relevantes · ' + METRICAS[sizeKey].short.toLowerCase());
@@ -328,8 +328,6 @@ function renderRank() {
     return `<button data-id="${esc(n.id)}"><span class="n">${String(i + 1).padStart(2, '0')}</span><i class="dot" style="background:${COL[n.sector]}"></i><span class="who"><span class="nm">${esc(l1)}</span><span class="at">${esc(l2)}</span></span><span class="v">${fmt(n[sizeKey], sizeKey === 'int' || sizeKey === 'cer' ? 3 : 0)}</span></button>`;
   }).join('');
 }
-$('size').innerHTML = Object.entries(METRICAS).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join('');
-$('size').onchange = e => { sizeKey = e.target.value; applyFilters(); };
 $('min').oninput = e => { minTotal = +e.target.value; $('minv').textContent = minTotal; applyFilters(); };
 $('lcolor').onchange = e => { linkByOrigin = e.target.checked; styleLinks(); };
 $('cargo').onchange = e => { onlyCargo = e.target.checked; applyFilters(); };
