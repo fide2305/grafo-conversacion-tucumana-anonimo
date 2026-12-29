@@ -269,11 +269,11 @@ clasificadas = {
 colores = {
     "Oficialismo": "#00ff66",   # verde Hegemón
     "Oposición C": "#ff9f1a",   # naranja
-    "Oposición A": "#ff4fb4",   # rosa
-    "Oposición B": "#b79cff",   # lavanda
+    "Oposición A": "#b79cff",   # lavanda
+    "Oposición B": "#2ee6ff",   # cian
     # Mismo color que su espacio, pero sin contorno dorado
     "Oficialismo (apoyo)": "#00ff66",   # verde (como Oficialismo)
-    "Oposición A (apoyo)": "#ff4fb4",   # rosa (como Oposición A)
+    "Oposición A (apoyo)": "#b79cff",   # lavanda (como Oposición A)
     "Medios":              "#ff2a2a",   # rojo
     "Otros":       "#5a5a5a",   # gris oscuro (el resto de la conversación, que no tape sobre el fondo negro)
 }

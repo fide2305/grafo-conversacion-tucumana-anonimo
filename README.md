@@ -71,9 +71,9 @@ De las 4.647 cuentas, 225 están clasificadas en un espacio político o como med
 |---|---|---|---|
 | Oficialismo | Verde | Dirigentes y funcionarios del oficialismo provincial | 19 |
 | Oficialismo (apoyo) | Verde | Militantes y cuentas que apoyan al oficialismo | 104 |
-| Oposición A | Rosa | Dirigentes del principal espacio opositor | 12 |
-| Oposición A (apoyo) | Rosa | Militantes y cuentas que apoyan a la Oposición A | 65 |
-| Oposición B | Lavanda | Dirigentes de un segundo espacio opositor | 9 |
+| Oposición A | Lavanda | Dirigentes del principal espacio opositor | 12 |
+| Oposición A (apoyo) | Lavanda | Militantes y cuentas que apoyan a la Oposición A | 65 |
+| Oposición B | Cian | Dirigentes de un segundo espacio opositor | 9 |
 | Oposición C | Naranja | Dirigentes de un tercer espacio | 4 |
 | Medios | Rojo | Medios de comunicación y periodistas | 12 |
 | Otros | Gris | Cuentas sin clasificar o sin un espacio político atribuido | 4.422 |
